@@ -20,7 +20,7 @@ independiente de cada historia.
 **Purpose**: Inicialización del proyecto y estructura básica
 
 - [x] T001 Crear estructura de proyecto: `main.py`, `requirements.txt`
-- [x] T002 Instalar dependencias: FastAPI, Uvicorn, Pydantic en `requirements.txt`
+- [x] T002 Instalar dependencias: Flask en `requirements.txt`
 - [x] T003 [P] Crear `tests/test_main.py` con pytest configurado
 
 ---
@@ -30,8 +30,8 @@ independiente de cada historia.
 **Purpose**: Infraestructura core que DEBE estar completa antes de implementar
 cualquier user story
 
-- [x] T004 Crear FastAPI app base en `main.py` con título, descripción y versión
-- [x] T005 [P] Definir modelos Pydantic `NumberRequest` y `DigitSumResponse`
+- [x] T004 Crear Flask app base en `main.py` con rutas de los endpoints
+- [x] T005 [P] Definir modelos de respuesta (jsonify) para `NumberRequest`/response
 - [x] T006 [P] Definir función pura `sum_digits(n)` en `main.py`
 
 **Checkpoint**: Foundation lista - la implementación de user stories puede comenzar
@@ -60,7 +60,7 @@ cualquier user story
 
 - [x] T015 [US1] Implementar endpoint POST `/sum-digits` en `main.py`
 - [x] T016 [US1] Implementar endpoint GET `/sum-digits/{number}` en `main.py`
-- [x] T017 [US1] Añadir validación y manejo de errores (Pydantic → 422)
+- [x] T017 [US1] Añadir validación y manejo de errores (422 si entrada no válida)
 
 **Checkpoint**: User Story 1 completa y testeable de forma independiente
 
@@ -71,7 +71,7 @@ cualquier user story
 **Goal**: El desarrollador puede consultar la documentación interactiva y el estado del
 servicio
 
-**Independent Test**: Acceder a `/docs` y `/health`
+**Independent Test**: Acceder a `/health` y la raíz `/`
 
 ### Tests for User Story 2 ⚠️
 

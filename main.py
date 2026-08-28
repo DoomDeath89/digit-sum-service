@@ -1,23 +1,9 @@
-"""Web service que suma los dígitos de un número."""
+"""Web service en Flask que suma los dígitos de un número."""
 
-from fastapi import FastAPI
-from pydantic import BaseModel
+from flask import Flask, jsonify, request
 
-app = FastAPI(
-    title="Digit Sum Service",
-    description="Servicio web que recibe un número y retorna la suma de sus dígitos",
-    version="1.0.0",
-)
-
-
-class NumberRequest(BaseModel):
-    number: int
-
-
-class DigitSumResponse(BaseModel):
-    number: int
-    digits: list[int]
-    sum: int
+app = Flask(__name__)
+app.config["JSON_SORT_KEYS"] = False
 
 
 def sum_digits(n: int) -> tuple[list[int], int]:
@@ -25,31 +11,46 @@ def sum_digits(n: int) -> tuple[list[int], int]:
     return digits, sum(digits)
 
 
-@app.get("/")
-def root():
-    return {"message": "Digit Sum Service - Envia un número para sumar sus dígitos"}
-
-
-@app.get("/health")
-def health():
-    return {"status": "healthy"}
-
-
-@app.post("/sum-digits", response_model=DigitSumResponse)
-def sum_digits_endpoint(req: NumberRequest):
-    digits, total = sum_digits(req.number)
-    return DigitSumResponse(
-        number=req.number,
-        digits=digits,
-        sum=total,
-    )
-
-
-@app.get("/sum-digits/{number}", response_model=DigitSumResponse)
-def sum_digits_get(number: int):
+def build_response(number):
     digits, total = sum_digits(number)
-    return DigitSumResponse(
-        number=number,
-        digits=digits,
-        sum=total,
-    )
+    return jsonify(number=number, digits=digits, sum=total)
+
+
+@app.route("/")
+def root():
+    return jsonify(message="Digit Sum Service - Envia un numero para sumar sus digitos")
+
+
+@app.route("/health")
+def health():
+    return jsonify(status="healthy")
+
+
+@app.route("/sum-digits", methods=["POST"])
+def sum_digits_endpoint():
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict) or "number" not in data:
+        return jsonify(error="campo 'number' requerido"), 422
+    number = data["number"]
+    if not isinstance(number, int) or isinstance(number, bool):
+        return jsonify(error="'number' debe ser un entero"), 422
+    return build_response(number)
+
+
+@app.route("/sum-digits/<int:number>", methods=["GET"])
+def sum_digits_get(number):
+    return build_response(number)
+
+
+@app.errorhandler(404)
+def not_found(e):
+    return jsonify(error="recurso no encontrado"), 404
+
+
+@app.errorhandler(422)
+def unprocessable(e):
+    return jsonify(error="entrada invalida"), 422
+
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=8000)
