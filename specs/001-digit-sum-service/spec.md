@@ -32,21 +32,21 @@ servicio y verificando que la respuesta contiene la suma correcta de sus dígito
 
 ---
 
-### User Story 2 - Consultar documentación y estado del servicio (Priority: P2)
+### User Story 2 - Consultar estado del servicio (Priority: P2)
 
-Como desarrollador, quiero consultar la documentación interactiva y el estado de salud del
-servicio, para integrarlo y validar que está operativo.
+Como desarrollador, quiero consultar el estado de salud del servicio, para validar que está
+operativo y conocer su propósito.
 
-**Why this priority**: Facilita el uso del servicio por otros desarrolladores e
-integración en sistemas externos.
+**Why this priority**: Facilita la integración del servicio por otros desarrolladores y la
+verificación de que está operativo.
 
-**Independent Test**: Puede probarse de forma independiente accediendo a la
-documentación interactiva del servicio y al endpoint de estado.
+**Independent Test**: Puede probarse de forma independiente accediendo al endpoint de estado
+de salud y al endpoint raíz informativo.
 
 **Acceptance Scenarios**:
 
-1. **Given** un servicio web en ejecución, **When** el usuario accede a la documentación
-   interactiva, **Then** ve todos los endpoints disponibles con sus formatos.
+1. **Given** un servicio web en ejecución, **When** el usuario accede a la raíz, **Then** ve un
+   mensaje que describe el propósito del servicio.
 2. **Given** un servicio web en ejecución, **When** el usuario consulta el estado de salud,
    **Then** recibe una confirmación de que el servicio está operativo.
 

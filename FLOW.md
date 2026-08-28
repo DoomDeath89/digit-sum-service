@@ -14,14 +14,14 @@
        │
        ▼
   ┌──────────────────┐
-  │   FastAPI App    │
+  │   Flask App      │
   │   (main.py)      │
   └────────┬─────────┘
            │
            ▼
   ┌──────────────────┐
   │  Validar Input   │────  Invalido ────► 422 Error
-  │  (Pydantic)      │
+  │  (manual)        │
   └────────┬─────────┘
            │ Valido
            ▼
@@ -62,7 +62,7 @@ FLUJO DETALLADO:
 
 2. VALIDACIÓN
    ──────────
-   • Pydantic valida el tipo int
+   • Flask valida el campo 'number' (que exista y sea entero)
    • Si falla → Error 422 con detalle
 
 3. PROCESAMIENTO
