@@ -6,20 +6,20 @@
 
 ## Summary
 
-Crear un web service en Python (FastAPI) que expone un endpoint HTTP. El cliente envía un
+Crear un web service en Python (Flask) que expone un endpoint HTTP. El cliente envía un
 número entero y el servicio retorna la suma de sus dígitos. El servicio expone también un
-endpoint de estado y documentación interactiva (OpenAPI/Swagger). Implementación stateless,
-validada por Pydantic, con manejo claro de entradas inválidas.
+endpoint de estado y de información raíz. Implementación stateless, con manejo claro de
+entradas inválidas.
 
 ## Technical Context
 
 **Language/Version**: Python 3.14
 
-**Primary Dependencies**: FastAPI, Pydantic, Uvicorn
+**Primary Dependencies**: Flask
 
 **Storage**: N/A (stateless, sin persistencia)
 
-**Testing**: pytest (con TestClient de FastAPI) para validar los endpoints
+**Testing**: pytest (con test_client de Flask) para validar los endpoints
 
 **Target Platform**: Windows / Linux (servidor)
 
@@ -29,7 +29,7 @@ validada por Pydantic, con manejo claro de entradas inválidas.
 
 **Constraints**: stateless, determinista, manejo claro de errores
 
-**Scale/Scope**: un solo endpoint principal + health + docs
+**Scale/Scope**: un solo endpoint principal + health + raíz informativa
 
 ## Constitution Check
 
@@ -38,7 +38,7 @@ validada por Pydantic, con manejo claro de entradas inválidas.
 - Cumple I (Testable Web Service): cada endpoint es testable vía HTTP. ✓
 - Cumple II (Simplicity First): implementación mínima, sin dependencias extra. ✓
 - Cumple III (Stateless Operation): sin estado compartido. ✓
-- Cumple IV (Clear Error Handling): Pydantic valida y devuelve 422 con detalle. ✓
+- Cumple IV (Clear Error Handling): Flask valida el input y devuelve 422 con detalle. ✓
 - Cumple V (Deterministic Behavior): la suma de dígitos es pura/determinística. ✓
 
 ## Project Structure
@@ -57,7 +57,7 @@ specs/001-digit-sum-service/
 ### Source Code (repository root)
 
 ```text
-main.py                  # Aplicación FastAPI (endpoints)
+main.py                  # Aplicación Flask (endpoints)
 requirements.txt         # Dependencias del proyecto
 FLOW.md                  # Documentación del flujo del servicio
 tests/

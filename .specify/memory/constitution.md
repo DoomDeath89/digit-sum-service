@@ -30,9 +30,9 @@ environment-dependent behavior.
 ## Technical Constraints
 
 - Language: Python 3.x
-- Framework: FastAPI (web framework)
-- Validation: Pydantic models
-- Server: Uvicorn
+- Framework: Flask (web framework)
+- Validation: manual sobre el request JSON
+- Server: Flask built-in / WSGI (e.g., gunicorn, waitress)
 - The service exposes HTTP endpoints only.
 
 ## Development Workflow
