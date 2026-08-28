@@ -116,6 +116,18 @@ calidad del código (SOLID, DRY, YAGNI).
 
 ---
 
+## Feature 005 - Despliegue en Render
+
+**Purpose**: Habilitar el despliegue del web service en Render como **Web Service**
+(no estático) con WSGI.
+
+- [x] T032 Añadir `gunicorn>=21.0.0` a `requirements.txt`
+- [x] T033 Crear `Procfile` con `web: gunicorn main:app`
+- [x] T034 Documentar comandos de build/start de Render en `README.md`
+- [x] T035 Actualizar `CHANGELOG.md` (v1.4.0)
+
+---
+
 ## Dependencies & Execution Order
 
 ### Phase Dependencies

@@ -5,6 +5,14 @@ Todos los cambios notables de este proyecto se registran en este archivo.
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/), y el
 versionado sigue [Semantic Versioning](https://semver.org/lang/es/).
 
+## [1.4.0] - 2026-08-28
+
+### Added
+
+- `gunicorn` como servidor WSGI de producción en `requirements.txt`.
+- `Procfile` para despliegue automático en Render.
+- Sección de despliegue en `README.md` (Web Service, build/start commands).
+
 ## [1.3.0] - 2026-08-28
 
 ### Added

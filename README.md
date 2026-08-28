@@ -50,6 +50,18 @@ python main.py            # servidor en http://localhost:8000
 > Nota: en producción usa un servidor WSGI (gunicorn, waitress), no el servidor de
 > desarrollo de Flask.
 
+## Despliegue en Render
+
+1. Crea un **Web Service** (no "Static Site") vinculado a este repositorio.
+2. **Runtime**: Python.
+3. **Build Command**: `pip install -r requirements.txt`
+4. **Start Command**: `gunicorn main:app` (definido también en el `Procfile`).
+
+El `Procfile` y `gunicorn` ya están incluidos; Render los detecta automáticamente.
+
+> El error `StaticPublishPath must be a relative path` ocurre al crear un **Static Site**
+> por error. Para este proyecto usa siempre **Web Service**.
+
 ## Tests
 
 ```bash
