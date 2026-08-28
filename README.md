@@ -8,6 +8,7 @@ y versionado con **GitFlow**.
 
 - Recibe un número entero y calcula la suma de sus dígitos.
 - Soporta números positivos, negativos (ignora el signo) y el cero.
+- Rango válido de entrada: `-10^18` a `10^18` (protege contra números desmedidos).
 - Manejo claro de entradas inválidas (error `422`).
 - Endpoints de estado (`/health`) y raíz informativa (`/`).
 - Cobertura de tests con `pytest` (8 tests).

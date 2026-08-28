@@ -5,6 +5,25 @@ Todos los cambios notables de este proyecto se registran en este archivo.
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/), y el
 versionado sigue [Semantic Versioning](https://semver.org/lang/es/).
 
+## [1.3.0] - 2026-08-28
+
+### Added
+
+- Límite de rango de entrada `-10^18` a `10^18` para proteger contra consumo excesivo
+  de recursos con números desmedidos (OWASP A04).
+- Función pura `validate_number` que centraliza la validación de tipo y rango (SOLID-S,
+  DRY, testeable), aplicada a endpoints POST y GET.
+- Tests de seguridad y validación de rango (límites superior e inferior).
+
+### Changed
+
+- Type hints consistentes en `main.py`.
+- Documentado el rango válido en `README.md`.
+
+### Removed
+
+- Error handler `422` sin uso (código muerto, YAGNI).
+
 ## [1.2.0] - 2026-08-28
 
 ### Added
