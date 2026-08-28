@@ -5,6 +5,17 @@ Todos los cambios notables de este proyecto se registran en este archivo.
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/), y el
 versionado sigue [Semantic Versioning](https://semver.org/lang/es/).
 
+## [1.2.0] - 2026-08-28
+
+### Added
+
+- `README.md` con documentación del proyecto, endpoints, uso y convenciones.
+- `CHANGELOG.md` siguiendo el formato Keep a Changelog.
+- Skill de opencode `dev-workflow` que codifica el flujo estándar: SDD (Spec Kit),
+  GitFlow, code review con seguridad OWASP, principios SOLID, buenas prácticas y
+  patrones de diseño.
+- `opencode.json` registrando la ruta de skills del proyecto.
+
 ## [1.1.0] - 2026-08-28
 
 ### Cambiado
