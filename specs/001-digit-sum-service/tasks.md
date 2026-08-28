@@ -99,6 +99,23 @@ servicio
 
 ---
 
+## Feature 004 - Security Hardening (OWASP)
+
+**Purpose**: Endurecer el servicio frente a OWASP A04 (insecure design / DoS) y mejorar la
+calidad del código (SOLID, DRY, YAGNI).
+
+- [x] T025 Extraer función pura `validate_number` para validación de rango/tipo
+  (SOLID-S, DRY, testeable) en `main.py`
+- [x] T026 Definir límites `MIN_NUMBER`/`MAX_NUMBER` (±10^18) para evitar consumo
+  excesivo de CPU/memoria con números desmedidos (OWASP A04)
+- [x] T027 Aplicar `validate_number` en endpoints POST y GET `/sum-digits`
+- [x] T028 Añadir type hints consistentes en `main.py`
+- [x] T029 Eliminar error handler 422 muerto (YAGNI)
+- [x] T030 Añadir tests de rango límite y validación (tests/test_main.py)
+- [x] T031 Documentar el rango válido en README.md
+
+---
+
 ## Dependencies & Execution Order
 
 ### Phase Dependencies
