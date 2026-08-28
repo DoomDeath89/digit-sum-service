@@ -1,0 +1,31 @@
+# Changelog
+
+Todos los cambios notables de este proyecto se registran en este archivo.
+
+El formato se basa en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/), y el
+versionado sigue [Semantic Versioning](https://semver.org/lang/es/).
+
+## [1.1.0] - 2026-08-28
+
+### Cambiado
+
+- Migración del framework de **FastAPI/Pydantic/Uvicorn** a **Flask** (app `main.py`).
+- Validación del request ahora es manual y devuelve `422` para entradas inválidas.
+- Tests reescritos con `test_client` de Flask (8 tests).
+- Actualizados spec, plan, tasks, constitution y FLOW.md a Flask.
+- Eliminadas referencias a Swagger/`/docs` (no disponible en Flask).
+
+### Added
+
+- Nuevo test de campo `number` ausente devuelve `422`.
+
+## [1.0.0] - 2026-08-28
+
+### Added
+
+- Web service en **FastAPI** para sumar los dígitos de un número.
+- Endpoints `POST /sum-digits`, `GET /sum-digits/{number}`, `GET /health` y `GET /`.
+- Inicialización del flujo **SDD** con GitHub Spec Kit (constitution, spec, plan, tasks).
+- Configuración **GitFlow** (`main` + `develop`) y modelo de releases semver.
+- Tests unitarios/integración con `pytest` (7 tests).
+- Documentación de flujo (`FLOW.md`).
