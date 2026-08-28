@@ -1,6 +1,8 @@
 """Tests unitarios/integración para el Digit Sum Service (Flask)."""
 
-from main import app
+import pytest
+
+from main import MAX_NUMBER, MIN_NUMBER, app, validate_number
 
 app.config["TESTING"] = True
 client = app.test_client()
@@ -50,3 +52,23 @@ def test_root():
     res = client.get("/")
     assert res.status_code == 200
     assert "sumar" in res.get_json()["message"]
+
+
+def test_sum_digits_post_too_large():
+    res = client.post("/sum-digits", json={"number": MAX_NUMBER + 1})
+    assert res.status_code == 422
+
+
+def test_sum_digits_post_too_small():
+    res = client.post("/sum-digits", json={"number": MIN_NUMBER - 1})
+    assert res.status_code == 422
+
+
+@pytest.mark.parametrize("value", [1, 0, -7])
+def test_validate_number_accepts_ints_in_range(value):
+    assert validate_number(value) is True
+
+
+@pytest.mark.parametrize("value", ["abc", 1.5, None, True, [], MAX_NUMBER + 1, MIN_NUMBER - 1])
+def test_validate_number_rejects_invalid_input(value):
+    assert validate_number(value) is False
